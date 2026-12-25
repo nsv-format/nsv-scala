@@ -12,11 +12,3 @@ class Writer(writer: java.io.Writer) {
   def writeRows(rows: Seq[Seq[String]]): Unit =
     rows.foreach(writeRow)
 }
-
-object Writer {
-  def fromFile(file: java.io.File): Writer =
-    new Writer(new java.io.BufferedWriter(new java.io.FileWriter(file)))
-
-  def fromPath(path: java.nio.file.Path): Writer =
-    new Writer(new java.io.BufferedWriter(new java.io.FileWriter(path.toFile)))
-}

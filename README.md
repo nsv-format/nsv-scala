@@ -79,15 +79,21 @@ while (true) {
 
 ```scala
 import org.nsvformat.Writer
+import java.nio.file.{Files, Path}
+import scala.util.Using
 
-val writer = Writer.fromFile(new File("output.nsv"))
+Using.resource(Files.newBufferedWriter(Path.of("output.nsv"))) { out =>
+  val writer = new Writer(out)
 
-writer.writeRow(Seq("a", "b", "c"))
-writer.writeRow(Seq("d", "e", "f"))
+  writer.writeRow(Seq("a", "b", "c"))
+  writer.writeRow(Seq("d", "e", "f"))
 
-// Or write multiple rows at once
-writer.writeRows(data)
+  // Or write multiple rows at once
+  writer.writeRows(data)
+}
 ```
+
+`Writer` does not flush or close what it wraps, that's up to you.
 
 ### Structural operations (spill/unspill)
 
@@ -129,8 +135,6 @@ Iterator for row-by-row reading with resumable semantics:
 ### Writer class
 
 - `new Writer(writer: java.io.Writer)` - Construct from any Writer
-- `Writer.fromFile(file: java.io.File)` - Convenience factory (buffered)
-- `Writer.fromPath(path: java.nio.file.Path)` - Convenience factory (buffered)
 - `writeRow(row: Seq[String]): Unit` - Write single row
 - `writeRows(rows: Seq[Seq[String]]): Unit` - Write multiple rows
 
